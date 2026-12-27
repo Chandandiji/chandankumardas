@@ -17,7 +17,10 @@
   <a class="skip-link" href="#main">Seedhe content par jaayein</a>
   <header class="site-header">
     <a class="wordmark" href="#home" aria-label="Chandan — home"><span class="wordmark-mark">C<span>.</span></span><span class="wordmark-name">CHANDAN KUMAR DAS</span></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu kholein"><span></span><span></span></button>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" aria-label="Dark mode chalu karein" title="Dark mode"><span class="theme-icon" aria-hidden="true">☾</span></button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu kholein"><span></span><span></span></button>
+    </div>
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
       <a href="#journal">Journal</a><a href="#photos">Photos</a><a href="#videos">Videos</a><a href="#about">Mere baare mein</a><a class="nav-contact" href="#contact">Baatein karein <span aria-hidden="true">↗</span></a>
     </nav>
@@ -72,5 +75,24 @@
   </main>
 
   <footer class="site-footer"><a class="footer-mark" href="#home">C<span>.</span></a><p>Apni kahani, apne shabdon mein. © <span id="year"></span> Chandan Kumar Das</p><a class="back-top" href="#home">WAAPAS UPAR ↑</a></footer>
+
+  <div class="floating-actions" aria-label="Quick contact">
+    <button class="floating-button ai-button" type="button" aria-controls="ai-panel" aria-expanded="false"><span aria-hidden="true">✦</span><span>AI se poochein</span></button>
+    <button class="floating-button whatsapp-button" type="button" aria-controls="whatsapp-panel" aria-expanded="false" aria-label="WhatsApp par baat karein"><span aria-hidden="true">◉</span><span>WhatsApp</span></button>
+  </div>
+
+  <aside class="chat-panel ai-panel" id="ai-panel" aria-label="Chandan ke baare mein AI assistant" hidden>
+    <header class="chat-panel-header"><div><span class="assistant-status"></span><strong>Chandan AI</strong><small>Mere baare mein poochein</small></div><button type="button" class="panel-close" data-close="ai-panel" aria-label="Chat band karein">×</button></header>
+    <div class="chat-messages" id="ai-messages" aria-live="polite"><div class="chat-message bot-message">Namaste! Main Chandan ki website ke content ke basis par aapke sawaalon ka jawab de sakta hoon.</div></div>
+    <div class="chat-suggestions"><button type="button" data-question="Chandan kaun hai?">Chandan kaun hai?</button><button type="button" data-question="Website par kya hai?">Website par kya hai?</button><button type="button" data-question="Kaise contact karein?">Contact?</button></div>
+    <form class="chat-form" id="ai-form"><label class="sr-only" for="ai-input">Apna sawaal likhein</label><input id="ai-input" type="text" autocomplete="off" placeholder="Apna sawaal likhein..." required><button type="submit" aria-label="Sawaal bhejein">↗</button></form>
+  </aside>
+
+  <aside class="chat-panel whatsapp-panel" id="whatsapp-panel" aria-label="WhatsApp popup" hidden>
+    <header class="chat-panel-header whatsapp-header"><div><span class="whatsapp-status"></span><strong>WhatsApp</strong><small>Chandan ke saath baat karein</small></div><button type="button" class="panel-close" data-close="whatsapp-panel" aria-label="Popup band karein">×</button></header>
+    <div class="whatsapp-card"><div class="whatsapp-avatar">C.</div><div><strong>Chandan Kumar Das</strong><span>Typically replies quickly</span></div></div>
+    <p>Namaste! WhatsApp par message bhejne ke liye neeche ka button kholein.</p>
+    <a class="whatsapp-link" id="whatsapp-link" href="#" target="_blank" rel="noopener noreferrer">WhatsApp par chat karein <span aria-hidden="true">↗</span></a>
+  </aside>
 </body>
 </html>

@@ -66,4 +66,87 @@
       menuButton.setAttribute("aria-expanded", "false");
     }
   });
+
+  const themeToggle = document.querySelector(".theme-toggle");
+  const themeIcon = themeToggle.querySelector(".theme-icon");
+  const savedTheme = localStorage.getItem("theme");
+  const preferredTheme = savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const isDark = theme === "dark";
+    themeIcon.textContent = isDark ? "☀" : "☾";
+    themeToggle.setAttribute("aria-label", isDark ? "Light mode chalu karein" : "Dark mode chalu karein");
+    themeToggle.title = isDark ? "Light mode" : "Dark mode";
+    document.querySelector('meta[name="theme-color"]').setAttribute("content", isDark ? "#171b18" : "#f5f3ec");
+  }
+  setTheme(preferredTheme);
+  themeToggle.addEventListener("click", () => {
+    const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    localStorage.setItem("theme", theme);
+    setTheme(theme);
+  });
+
+  const aiPanel = document.querySelector("#ai-panel");
+  const whatsappPanel = document.querySelector("#whatsapp-panel");
+  const aiButton = document.querySelector(".ai-button");
+  const whatsappButton = document.querySelector(".whatsapp-button");
+  function closePanel(panel, button) {
+    panel.hidden = true;
+    button.setAttribute("aria-expanded", "false");
+  }
+  function openPanel(panel, button) {
+    [aiPanel, whatsappPanel].forEach(other => { if (other !== panel) other.hidden = true; });
+    [aiButton, whatsappButton].forEach(other => { if (other !== button) other.setAttribute("aria-expanded", "false"); });
+    panel.hidden = false;
+    button.setAttribute("aria-expanded", "true");
+  }
+  aiButton.addEventListener("click", () => aiPanel.hidden ? openPanel(aiPanel, aiButton) : closePanel(aiPanel, aiButton));
+  whatsappButton.addEventListener("click", () => whatsappPanel.hidden ? openPanel(whatsappPanel, whatsappButton) : closePanel(whatsappPanel, whatsappButton));
+  document.querySelectorAll(".panel-close").forEach(button => button.addEventListener("click", () => {
+    const panel = document.querySelector(`#${button.dataset.close}`);
+    closePanel(panel, panel.id === "ai-panel" ? aiButton : whatsappButton);
+  }));
+
+  const whatsappNumber = String(data.whatsapp || "").replace(/\D/g, "");
+  const whatsappLink = document.querySelector("#whatsapp-link");
+  const prefilledMessage = encodeURIComponent("Namaste Chandan! Mujhe website ke baare mein baat karni hai.");
+  whatsappLink.href = whatsappNumber ? `https://wa.me/${whatsappNumber}?text=${prefilledMessage}` : "#";
+  if (!whatsappNumber) whatsappLink.addEventListener("click", event => event.preventDefault());
+
+  const aiMessages = document.querySelector("#ai-messages");
+  const aiForm = document.querySelector("#ai-form");
+  const aiInput = document.querySelector("#ai-input");
+  function addMessage(text, type) {
+    const message = document.createElement("div");
+    message.className = `chat-message ${type}-message`;
+    message.textContent = text;
+    aiMessages.appendChild(message);
+    aiMessages.scrollTop = aiMessages.scrollHeight;
+  }
+  function answerQuestion(question) {
+    const text = question.toLocaleLowerCase("hi");
+    if (/namaste|hello|hi\b|hey/.test(text)) return "Namaste! Main Chandan ki website assistant hoon. Aap Chandan ke baare mein, journal, photos, videos ya contact ke baare mein pooch sakte hain.";
+    if (/kaun|baare|intro|about|kya kar|naam/.test(text)) return "Chandan Kumar Das apne khayalon, roz ki chhoti jeet, seekhi hui baaton aur yaadon ko is personal journal mein share karte hain. Yeh website unki kahani aur daily moments ki jagah hai.";
+    if (/website|content|journal|blog|photo|video|kya hai/.test(text)) {
+      const journalCount = entries.length;
+      const photoCount = photos.length;
+      const videoCount = videos.length;
+      return `Website mein abhi ${journalCount} journal note, ${photoCount} photo moment aur ${videoCount} video share hain. Aap Journal, Photos, Videos aur About sections explore kar sakte hain.`;
+    }
+    if (/contact|baat|sampark|whatsapp|email|message/.test(text)) return whatsappNumber ? "Aap right-bottom mein WhatsApp button par click karke seedha Chandan se baat kar sakte hain. Email option bhi page ke Contact section mein maujood hai." : "Website ke Contact section mein email ya WhatsApp se baat ka option available hai.";
+    if (/thank|shukriya|dhany/.test(text)) return "Aapka swagat hai! Aur kuch jaana ho, zaroor poochein.";
+    return "Is time main website par maujood profile aur content ke basis par hi jawab de paata hoon. Chandan ke naam, website, journal, photos, videos ya contact ke baare mein poochiye.";
+  }
+  function askQuestion(question) {
+    const clean = question.trim();
+    if (!clean) return;
+    addMessage(clean, "user");
+    window.setTimeout(() => addMessage(answerQuestion(clean), "bot"), 250);
+  }
+  aiForm.addEventListener("submit", event => {
+    event.preventDefault();
+    askQuestion(aiInput.value);
+    aiInput.value = "";
+  });
+  document.querySelectorAll("[data-question]").forEach(button => button.addEventListener("click", () => askQuestion(button.dataset.question)));
 })();

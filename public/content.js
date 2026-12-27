@@ -1,6 +1,7 @@
 /* Apni website ka roz ka content yahin update karein. Neeche README mein poori guide hai. */
 window.SITE_CONTENT = {
   email: "",
+  whatsapp: "919835186557",
   social: { instagram: "", youtube: "" },
   journal: [
     {
