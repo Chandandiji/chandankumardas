@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="Chandan Kumar Das ki personal website — journal, blog, photos aur videos.">
+  <title>Chandan Kumar Das — Personal Journal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="content.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Seedhe content par jaayein</a>
+  <header class="site-header">
+    <a class="wordmark" href="#home" aria-label="Chandan — home"><span class="wordmark-mark">C<span>.</span></span><span class="wordmark-name">CHANDAN KUMAR DAS</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu kholein"><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="#journal">Journal</a><a href="#photos">Photos</a><a href="#videos">Videos</a><a href="#about">Mere baare mein</a><a class="nav-contact" href="#contact">Baatein karein <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero section-wrap" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> EK PERSONAL CORNER OF THE INTERNET</p>
+        <h1 id="hero-title">Hello, main<br><span class="serif-name">Chandan<span class="accent">.</span></span></h1>
+        <p class="hero-intro">Yeh meri apni jagah hai — roz ke khayal, seekh, kahaniyan aur yaad reh jaane wale pal. Dheere-dheere, ek din ek page.</p>
+        <div class="hero-actions"><a class="button button-dark" href="#journal">Journal padhein <span aria-hidden="true">↓</span></a><a class="text-link" href="#about">Meri kahani <span aria-hidden="true">↗</span></a></div>
+        <div class="hero-meta"><span>LIKHTA HOON, SEEKHTA HOON</span><span class="meta-divider"></span><span>EK DIN MEIN EK NOTE</span></div>
+      </div>
+      <div class="hero-art" aria-label="Chandan ke personal journal ka visual">
+        <div class="art-topline"><span>PERSONAL JOURNAL</span><span>EST. RIGHT NOW</span></div>
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="sun-shape"><span>C</span></div>
+        <div class="art-sticker sticker-top">IDEAS<br>& MOMENTS <span>✳</span></div>
+        <div class="art-sticker sticker-bottom"><span class="sticker-dot"></span> ALWAYS IN PROGRESS</div>
+        <div class="art-caption"><span>01 / A NEW CHAPTER</span><span>SCROLL TO EXPLORE ↓</span></div>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="Website sections"><div class="ticker-track"><span>THOUGHTS THAT STAY</span><i>✳</i><span>SMALL MOMENTS</span><i>✳</i><span>THE DAILY JOURNAL</span><i>✳</i><span>THOUGHTS THAT STAY</span><i>✳</i><span>SMALL MOMENTS</span><i>✳</i><span>THE DAILY JOURNAL</span><i>✳</i></div></section>
+
+    <section class="section-wrap section-block journal-section" id="journal" aria-labelledby="journal-title">
+      <div class="section-heading"><div><p class="eyebrow">01 — THE DAILY PAGES</p><h2 id="journal-title">Roz ke <em>khayal.</em></h2></div><p class="section-note">Chhoti notes, bade ideas, aur beech ke saare din. Naya panna likhte rehna.</p></div>
+      <div class="journal-toolbar"><div class="filter-list" id="journal-filters" aria-label="Journal filter"></div><label class="search-box"><span class="sr-only">Journal mein dhoondhein</span><span aria-hidden="true">⌕</span><input id="journal-search" type="search" placeholder="Kuch dhoondhein..."></label></div>
+      <div class="journal-grid" id="journal-list" aria-live="polite"></div>
+      <p class="empty-state" id="journal-empty" hidden>Is category mein abhi koi note nahi. Naya panna jald aayega.</p>
+    </section>
+
+    <section class="photo-band" id="photos" aria-labelledby="photos-title"><div class="section-wrap section-block">
+      <div class="section-heading"><div><p class="eyebrow">02 — MOMENTS, KEPT</p><h2 id="photos-title">Tasveerein <em>aur pal.</em></h2></div><p class="section-note">Kuch pal camera roll mein nahi rehne chahiye. Unhein yahan jagah milti hai.</p></div>
+      <div class="photo-grid" id="photo-list"></div>
+      <p class="empty-state empty-state-light" id="photos-empty" hidden>Yahan apni pehli photo add karein. Bas photo ka link content file mein daalein.</p>
+    </div></section>
+
+    <section class="section-wrap section-block video-section" id="videos" aria-labelledby="videos-title">
+      <div class="section-heading"><div><p class="eyebrow">03 — WATCH & LISTEN</p><h2 id="videos-title">Video <em>diary.</em></h2></div><p class="section-note">Mere videos, pasand ke links, aur woh cheezein jo share karne layak hain.</p></div>
+      <div class="video-grid" id="video-list"></div>
+      <p class="empty-state" id="videos-empty" hidden>YouTube ya Vimeo ka link jodiye — video yahan dikhne lagega.</p>
+    </section>
+
+    <section class="about-section" id="about" aria-labelledby="about-title"><div class="section-wrap about-layout">
+      <div class="about-aside"><p class="eyebrow">04 — A LITTLE ABOUT ME</p><div class="about-monogram" aria-hidden="true">C<span>.</span></div><p class="about-aside-note">Aadmi bhi, aur uski kahani bhi — dono hamesha bante rehte hain.</p></div>
+      <div class="about-copy"><h2 id="about-title">Main sirf ek bio nahi hoon. <em>Main ek process hoon.</em></h2><p>Namaste, main Chandan Kumar Das. Is website ko apne khayalon, roz ki chhoti jeet, seekhi hui baaton aur yaadon ke liye bana raha hoon.</p><p>Yahan sab kuch dheere-dheere judega — bilkul zindagi ki tarah. Aap aaye, uske liye shukriya.</p><a class="text-link" href="#contact">Mujhse judiye <span aria-hidden="true">↗</span></a></div>
+    </div></section>
+
+    <section class="contact-section section-wrap" id="contact" aria-labelledby="contact-title"><div><p class="eyebrow">05 — YOUR TURN</p><h2 id="contact-title">Kuch kehna <em>hai?</em></h2><p>Ek hello, ek idea, ya bas ek achhi baat — inbox hamesha khula hai.</p></div><a class="contact-stamp" id="email-link" href="mailto:hello@example.com"><span>LET'S TALK</span><span class="stamp-arrow" aria-hidden="true">↗</span></a></section>
+  </main>
+
+  <footer class="site-footer"><a class="footer-mark" href="#home">C<span>.</span></a><p>Apni kahani, apne shabdon mein. © <span id="year"></span> Chandan Kumar Das</p><a class="back-top" href="#home">WAAPAS UPAR ↑</a></footer>
+</body>
+</html>
