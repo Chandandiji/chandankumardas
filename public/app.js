@@ -2,6 +2,7 @@
   const data = window.SITE_CONTENT || { journal: [], photos: [], videos: [] };
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
   const safeUrl = value => {
+    if (typeof value !== "string" || !value.trim()) return "";
     try { const url = new URL(value, window.location.href); return ["http:", "https:"].includes(url.protocol) ? url.href : ""; }
     catch { return ""; }
   };
