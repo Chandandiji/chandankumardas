@@ -64,7 +64,7 @@ Dashboard mein **Blog** se journal entry likh/edit/publish karein aur **Photos**
 
    Query se ek row add hui hai, yeh confirm karein. Agar koi row nahi aayi, pehle wahi email wala Auth user banayein.
 
-4. Supabase **Project Settings → API** se Project URL aur public **anon/publishable key** lekar `public/supabase-config.js` mein `url` aur `anonKey` bhar dein. Is file mein kabhi Supabase ki private/secret key na daalein. Browser mein public key dikhna normal hai—database ki security RLS policies se aati hai.
+4. Supabase **Project Settings → API** se Project URL aur public **anon/publishable key** lekar `supabase-config.js` aur `public/supabase-config.js` dono mein `url` aur `anonKey` bhar dein. Dono copies ek jaisi honi chahiye. In files mein kabhi Supabase ki private/secret key na daalein. Browser mein public key dikhna normal hai—database ki security RLS policies se aati hai.
 5. Changes GitHub par commit/push karein aur Pages deployment successful hone dein. Admin login: `https://chandandiji.github.io/chandankumardas/admin.html`; follower form: `https://chandandiji.github.io/chandankumardas/send.html`.
 
 Pending/rejected submissions ki photos private storage mein rehti hain. Approval par photo public site storage mein copy hoti hai. Public submission form ko internet par koi bhi access kar sakta hai; approval se pehle content public nahi hota. Is starter setup mein CAPTCHA/rate limiting configured nahi hai, isliye form ko public karne se pehle spam protection add karein aur Supabase storage/database usage monitor karein.

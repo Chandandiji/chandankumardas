@@ -1,5 +1,49 @@
-(() => {
-  const data = window.SITE_CONTENT || { journal: [], photos: [], videos: [] };
+(async () => {
+  const fallback = window.SITE_CONTENT || { journal: [], photos: [], videos: [] };
+  const config = window.SUPABASE_CONFIG || {};
+  async function loadManagedContent() {
+    if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(config.url || "") || !config.anonKey) return fallback;
+    const headers = { apikey: config.anonKey };
+    if (config.anonKey.startsWith("eyJ")) headers.Authorization = `Bearer ${config.anonKey}`;
+    async function get(path) {
+      const response = await fetch(`${config.url}${path}`, { headers });
+      if (!response.ok) throw new Error(`Content request fail hua (${response.status}).`);
+      return response.json();
+    }
+    try {
+      const [posts, photos, submissions] = await Promise.all([
+        get("/rest/v1/site_posts?select=*&published=eq.true&order=created_at.desc"),
+        get("/rest/v1/site_photos?select=*&published=eq.true&order=created_at.desc"),
+        get("/rest/v1/public_approved_submissions?select=id,name,story,published_image_path,created_at&order=created_at.desc")
+      ]);
+      const publicImage = path => `${config.url}/storage/v1/object/public/site-media/${path.split("/").map(encodeURIComponent).join("/")}`;
+      return {
+        ...fallback,
+        journal: posts.map(post => ({
+          title: post.title,
+          category: post.category,
+          excerpt: post.excerpt,
+          body: post.body,
+          date: post.date_label,
+          readTime: post.read_time
+        })),
+        photos: photos.map(photo => ({
+          caption: photo.caption,
+          alt: photo.alt,
+          image: publicImage(photo.image_path)
+        })),
+        community: submissions.map(item => ({
+          name: item.name,
+          story: item.story,
+          image: item.published_image_path ? publicImage(item.published_image_path) : ""
+        }))
+      };
+    } catch (error) {
+      console.error("Supabase se published content load nahi hua; saved static content dikhaya ja raha hai.", error);
+      return fallback;
+    }
+  }
+  const data = await loadManagedContent();
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
   const safeUrl = value => {
     if (typeof value !== "string" || !value.trim()) return "";
@@ -19,7 +63,7 @@
   function renderJournal() {
     const query = search.value.trim().toLocaleLowerCase("hi");
     const visible = entries.filter(post => (activeCategory === "Sab kuch" || post.category === activeCategory) && `${post.title} ${post.excerpt} ${post.category}`.toLocaleLowerCase("hi").includes(query));
-    journalList.innerHTML = visible.map((post, index) => `<article class="journal-card"><div class="card-meta"><span>${escapeHtml(post.date)}</span><span class="card-category">${escapeHtml(post.category)}</span></div><h3>${escapeHtml(post.title)}</h3><p>${escapeHtml(post.excerpt)}</p><div class="card-bottom"><span>${escapeHtml(post.readTime || "JOURNAL NOTE")}</span><span class="card-arrow" aria-hidden="true">↗</span></div></article>`).join("");
+    journalList.innerHTML = visible.map(post => `<article class="journal-card"><div class="card-meta"><span>${escapeHtml(post.date)}</span><span class="card-category">${escapeHtml(post.category)}</span></div><h3>${escapeHtml(post.title)}</h3><p>${escapeHtml(post.excerpt)}</p>${post.body ? `<details class="post-full"><summary>Poora padhein</summary><p>${escapeHtml(post.body)}</p></details>` : ""}<div class="card-bottom"><span>${escapeHtml(post.readTime || "JOURNAL NOTE")}</span><span class="card-arrow" aria-hidden="true">↗</span></div></article>`).join("");
     emptyJournal.hidden = visible.length > 0;
   }
   filters.addEventListener("click", event => {
@@ -39,6 +83,11 @@
     return `<article class="photo-card">${image ? `<img class="photo-image" src="${escapeHtml(image)}" alt="${escapeHtml(photo.alt || photo.caption || "Photo journal image")}" loading="lazy">` : ""}<span class="photo-symbol" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span><span class="photo-number">${String(index + 1).padStart(2, "0")} / ${String(photos.length).padStart(2, "0")}</span><span class="photo-caption">${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(photo.caption)} ↗</a>` : escapeHtml(photo.caption)}</span></article>`;
   }).join("");
   document.querySelector("#photos-empty").hidden = photos.length > 0;
+
+  const community = Array.isArray(data.community) ? data.community : [];
+  const communitySection = document.querySelector("#community-section");
+  document.querySelector("#community-list").innerHTML = community.map((item, index) => `<article class="journal-card">${item.image ? `<img class="community-image" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)} ki photo" loading="lazy">` : ""}<div class="card-meta"><span>COMMUNITY STORY</span><span class="card-category">${String(index + 1).padStart(2, "0")}</span></div><h3>${escapeHtml(item.name)} ki kahani</h3><p class="community-story">${escapeHtml(item.story)}</p></article>`).join("");
+  communitySection.hidden = community.length === 0;
 
   const videos = Array.isArray(data.videos) ? data.videos : [];
   document.querySelector("#video-list").innerHTML = videos.map(video => {

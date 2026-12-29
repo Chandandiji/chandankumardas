@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Chandan ko apni kahani ya photo bhejein.">
+  <title>Apni kahani bhejein — Chandan Kumar Das</title>
+  <link rel="stylesheet" href="style.css?v=20261228-3">
+  <link rel="stylesheet" href="admin.css?v=20261228-3">
+  <script src="supabase-config.js?v=20261228-3"></script>
+  <script src="send.js?v=20261228-3" defer></script>
+</head>
+<body class="tool-page">
+  <header class="site-header">
+    <a class="wordmark" href="index.html"><span class="wordmark-mark">C<span>.</span></span><span class="wordmark-name">CHANDAN KUMAR DAS</span></a>
+    <a class="text-link" href="index.html">← Website par waapas</a>
+  </header>
+  <main class="tool-main">
+    <p class="eyebrow">APNI BAAT SHARE KAREIN</p>
+    <h1>Apni kahani <em>bhejein.</em></h1>
+    <p class="tool-intro">Aap apna naam, kahani aur ek photo bhej sakte hain. Aapki bheji hui baat private rahegi jab tak Chandan use approve na karein. Approval ke baad kahani aur naam website par dikh sakte hain.</p>
+    <form class="tool-card" id="submission-form">
+      <label for="sender-name">Aapka naam</label>
+      <input id="sender-name" name="name" maxlength="80" autocomplete="name" required>
+      <label for="sender-story">Aapki kahani</label>
+      <textarea id="sender-story" name="story" rows="7" maxlength="5000" required></textarea>
+      <label for="sender-photo">Photo (optional, JPEG/PNG/WebP, max 5 MB)</label>
+      <input id="sender-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
+      <label class="consent-row"><input name="consent" type="checkbox" required><span>Main samajhta/samajhti hoon ki approval ke baad mera naam, kahani aur chuni hui photo public website par aa sakti hai.</span></label>
+      <label class="honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="button button-dark" type="submit">Chandan ko bhejein <span aria-hidden="true">↗</span></button>
+      <p class="form-status" id="submission-status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+</body>
+</html>

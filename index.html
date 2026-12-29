@@ -10,9 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261228">
+  <link rel="stylesheet" href="style.css?v=20261228-3">
+  <script src="supabase-config.js?v=20261228-3"></script>
   <script src="content.js" defer></script>
-  <script src="app.js?v=20261228" defer></script>
+  <script src="app.js?v=20261228-3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Seedhe content par jaayein</a>
@@ -23,7 +24,7 @@
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu kholein"><span></span><span></span></button>
     </div>
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-      <a href="#journal">Journal</a><a href="#photos">Photos</a><a href="#videos">Videos</a><a href="#about">Mere baare mein</a><a class="nav-contact" href="#contact">Baatein karein <span aria-hidden="true">↗</span></a>
+      <a href="#journal">Journal</a><a href="#photos">Photos</a><a href="#videos">Videos</a><a href="#about">Mere baare mein</a><a href="send.html" target="_blank" rel="noopener noreferrer">Apni kahani bhejein ↗</a><a class="nav-contact" href="#contact">Baatein karein <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
@@ -60,6 +61,11 @@
       <div class="photo-grid" id="photo-list"></div>
       <p class="empty-state empty-state-light" id="photos-empty" hidden>Yahan apni pehli photo add karein. Bas photo ka link content file mein daalein.</p>
     </div></section>
+
+    <section class="section-wrap section-block" id="community-section" aria-labelledby="community-title" hidden>
+      <div class="section-heading"><div><p class="eyebrow">COMMUNITY — SHARED WITH PERMISSION</p><h2 id="community-title">Aapki kahaniyan <em>aur pal.</em></h2></div><p class="section-note">Yeh kahaniyan bhejne walon ki permission aur Chandan ki approval ke baad share ki gayi hain.</p></div>
+      <div class="journal-grid" id="community-list"></div>
+    </section>
 
     <section class="section-wrap section-block video-section" id="videos" aria-labelledby="videos-title">
       <div class="section-heading"><div><p class="eyebrow">03 — WATCH & LISTEN</p><h2 id="videos-title">Video <em>diary.</em></h2></div><p class="section-note">Mere videos, pasand ke links, aur woh cheezein jo share karne layak hain.</p></div>
